@@ -1,4 +1,9 @@
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    # If dotenv is not installed, define a dummy function
+    def load_dotenv():
+        pass
 import cv2, os, ast, io, base64
 from PIL import Image
 

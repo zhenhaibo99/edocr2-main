@@ -1,29 +1,6 @@
 import cv2, math, os
 import numpy as np
 
-def pad_to_multiple(img, multiple=6):
-    """
-    Pad image so that height and width are divisible by `multiple`
-    Required by CRAFT / keras-ocr (SpaceToBatchND)
-    """
-    h, w = img.shape[:2]
-    new_h = ((h + multiple - 1) // multiple) * multiple
-    new_w = ((w + multiple - 1) // multiple) * multiple
-
-    pad_h = new_h - h
-    pad_w = new_w - w
-
-    if pad_h == 0 and pad_w == 0:
-        return img
-
-    return cv2.copyMakeBorder(
-        img,
-        0, pad_h,
-        0, pad_w,
-        cv2.BORDER_CONSTANT,
-        value=(0, 0, 0)
-    )
-
 
 def read_alphabet(keras_path):
     txt_path = os.path.splitext(keras_path)[0] + '.txt'
@@ -358,6 +335,14 @@ class Pipeline:
         
         new_size = (int(img.shape[1]* scale), int(img.shape[0]* scale))
         img = cv2.resize(img, new_size, interpolation=cv2.INTER_LINEAR)
+        
+        # Ensure image dimensions are divisible by 6 for CRAFT detector
+        h, w = img.shape[:2]
+        h_padded = ((h + 5) // 6) * 6
+        w_padded = ((w + 5) // 6) * 6
+        if h_padded != h or w_padded != w:
+            img = cv2.copyMakeBorder(img, 0, h_padded - h, 0, w_padded - w,
+                                     cv2.BORDER_CONSTANT, value=(0, 0, 0))
 
         box_groups = self.detector.detect(images=[img], **detection_kwargs)
         box_groups = [
@@ -573,8 +558,14 @@ class Pipeline:
                 patch_boundary = (i * a_x + b_x, j * a_y + b_y)
                 img_patch = img[offset[1] : patch_boundary[1], 
                                 offset[0] : patch_boundary[0]]
-                if img_not_empty(img_patch, 100):                    
-                    img_patch = pad_to_multiple(img_patch, 6)
+                if img_not_empty(img_patch, 100):
+                    # Ensure patch dimensions are divisible by 6 for the CRAFT detector
+                    h, w = img_patch.shape[:2]
+                    h_padded = ((h + 5) // 6) * 6
+                    w_padded = ((w + 5) // 6) * 6
+                    if h_padded != h or w_padded != w:
+                        img_patch = cv2.copyMakeBorder(img_patch, 0, h_padded - h, 0, w_padded - w,
+                                                        cv2.BORDER_CONSTANT, value=(0, 0, 0))
                     box_group=self.detect(img_patch)
                     for b in box_group:
                         for xy in b:

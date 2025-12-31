@@ -31,6 +31,34 @@ from tensorflow import keras
 from . import tools
 
 
+
+def pad_to_multiple(img, multiple=6):
+    """
+    Pad image so that height and width are divisible by `multiple`
+    Required by CRAFT / keras-ocr (SpaceToBatchND)
+    """
+    h, w = img.shape[:2]
+    new_h = ((h + multiple - 1) // multiple) * multiple
+    new_w = ((w + multiple - 1) // multiple) * multiple
+
+    pad_h = new_h - h
+    pad_w = new_w - w
+
+    if pad_h == 0 and pad_w == 0:
+        return img
+
+    # Use appropriate padding value based on dtype
+    pad_value = 0.0 if img.dtype == np.float32 or img.dtype == np.float64 else 0
+    
+    return cv2.copyMakeBorder(
+        img,
+        0, pad_h,
+        0, pad_w,
+        cv2.BORDER_CONSTANT,
+        value=(pad_value, pad_value, pad_value)
+    )
+
+
 def compute_input(image):
     # should be RGB order
     image = image.astype("float32")
@@ -770,11 +798,16 @@ class Detector:
                 the threshold is 0.4 and a value for particular point on the text map is
                 0.5, that value gets converted to a 1. The higher this value is, the less
                 likely it is that characters will be merged together into a single word.
-                The lower this value is, the more likely it is that non-text will be detected.
-                Therein lies the balance.
+            Therein lies the balance.
             size_threshold: The minimum area for a word.
         """
-        images = [compute_input(tools.read(image)) for image in images]
+        # First read and ensure dimensions are valid BEFORE compute_input
+        images = [tools.read(image) for image in images]
+        # Pad images TWICE to ensure correctness - once on uint8, once on float32
+        images = [pad_to_multiple(img, 6) for img in images]
+        images = [compute_input(img) for img in images]
+        images = [pad_to_multiple(img, 6) for img in images]
+        
         boxes = getBoxes(
             self.model.predict(np.array(images), **kwargs),
             detection_threshold=detection_threshold,
