@@ -1,9 +1,33 @@
 import cv2, math, os
 import numpy as np
 
+def pad_to_multiple(img, multiple=6):
+    """
+    Pad image so that height and width are divisible by `multiple`
+    Required by CRAFT / keras-ocr (SpaceToBatchND)
+    """
+    h, w = img.shape[:2]
+    new_h = ((h + multiple - 1) // multiple) * multiple
+    new_w = ((w + multiple - 1) // multiple) * multiple
+
+    pad_h = new_h - h
+    pad_w = new_w - w
+
+    if pad_h == 0 and pad_w == 0:
+        return img
+
+    return cv2.copyMakeBorder(
+        img,
+        0, pad_h,
+        0, pad_w,
+        cv2.BORDER_CONSTANT,
+        value=(0, 0, 0)
+    )
+
+
 def read_alphabet(keras_path):
     txt_path = os.path.splitext(keras_path)[0] + '.txt'
-    with open(txt_path, 'r') as file:
+    with open(txt_path, 'r', encoding='utf-8') as file:
         content = file.readline().strip()
     return content
 
@@ -549,7 +573,8 @@ class Pipeline:
                 patch_boundary = (i * a_x + b_x, j * a_y + b_y)
                 img_patch = img[offset[1] : patch_boundary[1], 
                                 offset[0] : patch_boundary[0]]
-                if img_not_empty(img_patch, 100):
+                if img_not_empty(img_patch, 100):                    
+                    img_patch = pad_to_multiple(img_patch, 6)
                     box_group=self.detect(img_patch)
                     for b in box_group:
                         for xy in b:

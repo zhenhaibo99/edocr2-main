@@ -57,13 +57,13 @@ def process_json_labels(folder_path):
     json_files = glob.glob(os.path.join(folder_path, '*.json'))
 
     for file in json_files:
-        with open(file, 'r') as f:
+        with open(file, 'r', encoding='utf-8') as f:
             json_data = json.load(f)
             converted_data = convert_json_to_coordinates(json_data)
         output_csv_file = os.path.splitext(file)[0] + '.csv'
 
         # Write the converted data to the respective text file
-        with open(output_csv_file, 'w', newline='') as csvfile:
+        with open(output_csv_file, 'w', newline='', encoding='utf-8') as csvfile:
             csvwriter = csv.writer(csvfile)
             # Write each converted row into the CSV
             for item in converted_data:
