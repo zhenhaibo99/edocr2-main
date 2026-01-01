@@ -24,8 +24,9 @@ def run_keras_ocr(input_file):
     print("- 识别表格文本")
     
     import subprocess
+    import sys
     result = subprocess.run(
-        ['python', 'recognize_input.py'],
+        [sys.executable, 'recognize_input.py'],
         cwd=os.getcwd(),
         capture_output=True,
         text=True,
@@ -49,8 +50,9 @@ def run_paddleocr(input_file):
     print("- 广泛字符集支持")
     
     import subprocess
+    import sys
     result = subprocess.run(
-        ['python', 'recognize_paddleocr.py'],
+        [sys.executable, 'recognize_paddleocr.py'],
         cwd=os.getcwd(),
         capture_output=True,
         text=True,
@@ -276,13 +278,14 @@ def merge_results(keras_df, paddle_df, distance_threshold=50):
 
 def create_visualization(merged_df, output_path='output_combined'):
     """创建可视化结果"""
+    from config import INPUT_PDF
     print("\n生成可视化图像...")
     
     # 确保输出目录存在
     os.makedirs(output_path, exist_ok=True)
     
     # 加载原始图像
-    pdf_path = 'tests/input.pdf'
+    pdf_path = INPUT_PDF
     images = convert_from_path(pdf_path, dpi=200)
     image = np.array(images[0])
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
@@ -389,6 +392,7 @@ def save_results(merged_df, output_path='output_combined'):
 
 def main():
     """主函数"""
+    from config import INPUT_PDF
     print("="*60)
     print("综合OCR识别系统")
     print("keras-ocr + PaddleOCR")
@@ -396,7 +400,7 @@ def main():
     
     start_time = time.time()
     
-    input_file = 'tests/input.pdf'
+    input_file = INPUT_PDF
     
     # 1. 运行两种OCR
     run_keras_ocr(input_file)

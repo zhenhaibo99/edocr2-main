@@ -7,10 +7,11 @@ import numpy as np
 from edocr2 import tools
 from pdf2image import convert_from_path
 import time
+from config import INPUT_PDF, OUTPUT_DIR
 
 # 配置
-file_path = 'tests/input.pdf'
-output_folder = 'output'
+file_path = INPUT_PDF
+output_folder = OUTPUT_DIR
 language = 'eng'
 
 print("="*60)

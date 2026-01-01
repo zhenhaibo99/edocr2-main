@@ -47,12 +47,16 @@ def rotate_region(image, bbox, angle):
     
     return final
 
-def recognize_rotated_text(input_file='tests/input.pdf', 
+def recognize_rotated_text(input_file=None, 
                           csv_file='output_multiangle/detected_regions.csv',
                           output_folder='output_rotated_ocr'):
     """
     对检测到的倾斜文本进行OCR识别
     """
+    if input_file is None:
+        from config import INPUT_PDF
+        input_file = INPUT_PDF
+    
     print("="*60)
     print("📋 倾斜文本OCR识别系统")
     print("="*60)

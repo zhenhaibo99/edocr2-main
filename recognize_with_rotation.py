@@ -201,8 +201,9 @@ def recognize_multi_angle(input_file, output_folder='output_multiangle'):
     print("="*60)
 
 if __name__ == '__main__':
+    from config import INPUT_PDF
     # 先尝试转换PDF，如果失败则使用已转换的PNG
-    input_file = 'tests/input.pdf'
+    input_file = INPUT_PDF
     if not HAS_PDF2IMAGE and input_file.endswith('.pdf'):
         print("⚠️  pdf2image未安装，尝试使用output/input_mask.png...")
         if os.path.exists('output/input_mask.png'):

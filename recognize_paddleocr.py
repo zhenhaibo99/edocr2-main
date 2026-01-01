@@ -181,8 +181,9 @@ def recognize_with_paddleocr(image_path, output_dir='output_paddleocr'):
 
 def main():
     """主函数"""
+    from config import INPUT_PDF
     # 输入文件
-    input_file = 'tests/input.pdf'
+    input_file = INPUT_PDF
     
     if not os.path.exists(input_file):
         print(f"错误: 找不到输入文件 {input_file}")
