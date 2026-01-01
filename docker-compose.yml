@@ -1,0 +1,53 @@
+# ============================================================
+# edocr2 OCR识别平台 - Docker Compose配置
+# ============================================================
+# 使用方法：
+#   docker-compose up          # 启动服务
+#   docker-compose down        # 停止服务
+#   docker-compose logs -f     # 查看日志
+# ============================================================
+
+version: '3.8'
+
+services:
+  edocr2-cpu:
+    # CPU模式（默认）
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: edocr2:cpu
+    container_name: edocr2-ocr-cpu
+    volumes:
+      # 挂载输入输出目录
+      - ./tests:/app/tests:ro              # 测试图片（只读）
+      - ./output:/app/output                # 输出结果
+      - ./output_keras_ocr:/app/output_keras_ocr
+      - ./output_paddle_ocr:/app/output_paddle_ocr
+      - ./output_combined:/app/output_combined
+      # 挂载模型缓存（避免重复下载）
+      - ~/.keras:/root/.keras
+      - ~/.paddleocr:/root/.paddleocr
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python3 recognize_combined.py
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+
+  # edocr2-gpu:
+  #   # GPU模式（需要nvidia-docker）
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.gpu
+  #   image: edocr2:gpu
+  #   container_name: edocr2-ocr-gpu
+  #   runtime: nvidia
+  #   environment:
+  #     - NVIDIA_VISIBLE_DEVICES=all
+  #   volumes:
+  #     - ./tests:/app/tests:ro
+  #     - ./output:/app/output
+  #   command: python3 recognize_combined.py

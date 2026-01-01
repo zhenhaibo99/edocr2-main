@@ -1,0 +1,60 @@
+# ============================================================
+# Docker构建忽略文件
+# ============================================================
+# 排除不需要打包到镜像的文件，减小镜像体积
+# ============================================================
+
+# Python缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境（不需要打包）
+edocr_env/
+venv/
+ENV/
+env/
+
+# 输出目录（运行时生成）
+output/
+output_*/
+
+# 测试文件（可选择性打包）
+tests/test_samples/
+archive_test_files/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 临时文件
+*.log
+*.tmp
+test_output.txt
+
+# 文档
+docs/
+*.md
+LICENSE
+
+# Windows特定
+Thumbs.db
+desktop.ini
+
+# 大模型权重（按需下载）
+*.keras
+*.h5
+*.pth
+*.onnx
+
+# 配置文件
+.env
+*.code-workspace
