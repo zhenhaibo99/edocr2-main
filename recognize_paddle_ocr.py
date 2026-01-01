@@ -164,13 +164,13 @@ def recognize_with_paddleocr(image_path, output_dir='output_paddle_ocr'):
     # 参数说明:
     # - use_angle_cls=True: 启用方向分类器，可以检测0°/90°/180°/270°方向的文字
     # - lang='ch': 使用中英文混合模型（支持6000+汉字和英文字母数字）
-    # - use_gpu=False: 使用CPU模式（改为True可启用GPU加速）
+    # - use_gpu=False: 暂时使用CPU（等安装CUDA 11.8后再启用GPU）
     # - show_log=False: 减少终端日志输出，保持界面整洁
     # - enable_mkldnn=False: 禁用MKL-DNN优化，避免兼容性问题
     ocr = PaddleOCR(
         use_angle_cls=True,  # 启用角度分类（重要！用于识别旋转文字）
         lang='ch',           # 中英文混合模型
-        use_gpu=False,       # CPU模式（根据硬件情况可改为True）
+        use_gpu=False,       # CPU模式（安装CUDA 11.8后改为True）
         show_log=False,      # 减少日志输出
         enable_mkldnn=False  # 禁用MKL-DNN优化
     )

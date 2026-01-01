@@ -227,7 +227,7 @@ def run_paddleocr(input_file):
     # 检查是否已有输出文件（缓存机制）
     if os.path.exists('output_paddle_ocr/paddleocr_result.csv'):
         print("\n[提示] 发现已有PaddleOCR结果文件，跳过重新识别")
-        print("  如需重新识别，请删除output_paddleocr目录")
+        print("  如需重新识别，请删除output_paddle_ocr目录")
         return
     
     # 调用recognize_paddleocr.py脚本
