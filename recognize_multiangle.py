@@ -513,8 +513,8 @@ if __name__ == '__main__':
         print("[警告] pdf2image未安装，尝试使用output/input_mask.png...")
         
         # 尝试使用已转换的PNG图像作为替代
-        if os.path.exists('output/input_mask.png'):
-            input_file = 'output/input_mask.png'
+        if os.path.exists('output_keras_ocr/input_mask.png'):
+            input_file = 'output_keras_ocr/input_mask.png'
             print("[OK] 将使用已转换的PNG图像")
         else:
             print("[错误] 请先安装 pdf2image 或提供图像文件")

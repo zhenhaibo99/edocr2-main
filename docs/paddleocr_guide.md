@@ -59,9 +59,9 @@ python recognize_paddle_ocr.py
 ```
 
 **输出文件**：
-- `output_paddleocr/paddleocr_result.png` - 可视化结果（绿色边框+文本标注）
-- `output_paddleocr/paddleocr_result.csv` - CSV数据（包含文本、置信度、坐标、角度）
-- `output_paddleocr/input_image.png` - 转换后的输入图像
+- `output_paddle_ocr/paddleocr_result.png` - 可视化结果（绿色边框+文本标注）
+- `output_paddle_ocr/paddleocr_result.csv` - CSV数据（包含文本、置信度、坐标、角度）
+- `output_paddle_ocr/input_image.png` - 转换后的输入图像
 
 ### 方式二：对比分析
 
@@ -232,10 +232,10 @@ ocr = PaddleOCR(
    ```
 
 2. **查看可视化结果**：
-   打开 `output_paddleocr/paddleocr_result.png`
+   打开 `output_paddle_ocr/paddleocr_result.png`
 
 3. **分析CSV数据**：
-   查看 `output_paddleocr/paddleocr_result.csv`
+   查看 `output_paddle_ocr/paddleocr_result.csv`
    - 关注"角度"列，查看倾斜文本
    - 关注"置信度"列，评估识别质量
 
@@ -249,8 +249,8 @@ ocr = PaddleOCR(
 - `recognize_paddle_ocr.py` - PaddleOCR 识别主脚本
 - `install_paddleocr.bat` - 安装脚本
 - `compare_ocr_results.py` - 对比分析脚本
-- `output_paddleocr/` - PaddleOCR 输出目录
-- `output/` - keras-ocr 输出目录
+- `output_paddle_ocr/` - PaddleOCR 输出目录
+- `output_keras_ocr/` - keras-ocr 输出目录
 
 ## 技术支持
 

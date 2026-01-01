@@ -12,9 +12,9 @@ def load_results():
     
     # 加载 keras-ocr 结果
     keras_files = {
-        '尺寸标注': 'output/dimension_results.csv',
-        '表格文本': 'output/table_results_processed.csv',
-        'GD&T符号': 'output/symbol_results.csv'
+        '尺寸标注': 'output_keras_ocr/dimension_results.csv',
+        '表格文本': 'output_keras_ocr/table_results_processed.csv',
+        'GD&T符号': 'output_keras_ocr/symbol_results.csv'
     }
     
     keras_data = []
@@ -47,7 +47,7 @@ def load_results():
     results['keras-ocr'] = pd.DataFrame(keras_data)
     
     # 加载 PaddleOCR 结果
-    paddle_file = 'output_paddleocr/paddleocr_result.csv'
+    paddle_file = 'output_paddle_ocr/paddleocr_result.csv'
     if os.path.exists(paddle_file):
         results['PaddleOCR'] = pd.read_csv(paddle_file, encoding='utf-8-sig')
     else:

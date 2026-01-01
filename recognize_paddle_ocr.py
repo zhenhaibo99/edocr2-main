@@ -33,9 +33,9 @@ PaddleOCR 工程图纸识别脚本
     在 config.py 中设置 INPUT_PDF 变量
 
 输出文件:
-    output_paddleocr/paddleocr_result.png  - 可视化标注图像
-    output_paddleocr/paddleocr_result.csv  - 完整识别结果
-    output_paddleocr/input_image.png       - PDF转换的图像
+    output_paddle_ocr/paddleocr_result.png  - 可视化标注图像
+    output_paddle_ocr/paddleocr_result.csv  - 完整识别结果
+    output_paddle_ocr/input_image.png       - PDF转换的图像
 
 CSV格式:
     文本, 置信度, X坐标, Y坐标, 角度, 左上X, 左上Y, 右下X, 右下Y
@@ -111,7 +111,7 @@ def pdf_to_image(pdf_path):
     print(f"图像尺寸: {image.shape}")
     return image
 
-def recognize_with_paddleocr(image_path, output_dir='output_paddleocr'):
+def recognize_with_paddleocr(image_path, output_dir='output_paddle_ocr'):
     """
     使用PaddleOCR识别图像中的文字
     
@@ -125,7 +125,7 @@ def recognize_with_paddleocr(image_path, output_dir='output_paddleocr'):
     
     参数:
         image_path (str): 输入文件路径（支持PDF、JPG、PNG等）
-        output_dir (str): 输出目录路径，默认为'output_paddleocr'
+        output_dir (str): 输出目录路径，默认为'output_paddle_ocr'
     
     返回:
         tuple: (results_data, vis_image)
@@ -360,7 +360,7 @@ def main():
     print("PaddleOCR 工程图纸识别")
     print("=" * 60)
     print(f"输入文件: {input_file}")
-    print(f"输出目录: output_paddleocr/")
+    print(f"输出目录: output_paddle_ocr/")
     print()
     
     try:
@@ -372,11 +372,11 @@ def main():
         print("识别完成！")
         print("=" * 60)
         print("\n查看结果:")
-        print("1. 可视化图像: output_paddleocr/paddleocr_result.png")
-        print("2. CSV数据: output_paddleocr/paddleocr_result.csv")
+        print("1. 可视化图像: output_paddle_ocr/paddleocr_result.png")
+        print("2. CSV数据: output_paddle_ocr/paddleocr_result.csv")
         print("\n对比建议:")
-        print("- 与 output/dimension_results.csv 对比尺寸标注识别")
-        print("- 与 output/table_results.csv 对比表格文本识别")
+        print("- 与 output_keras_ocr/dimension_results.csv 对比尺寸标注识别")
+        print("- 与 output_keras_ocr/table_results.csv 对比表格文本识别")
         print("- 特别关注倾斜角度的文本是否被正确识别")
         
     except Exception as e:

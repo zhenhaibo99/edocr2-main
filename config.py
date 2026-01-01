@@ -23,8 +23,8 @@ INPUT_PDF = 'tests/01-30A-01-009-V00.pdf'  # 备选测试文件（电机压块�
 # ============================================================================
 # 输出目录配置
 # ============================================================================
-OUTPUT_DIR = 'output'                      # keras-ocr 输出目录
-OUTPUT_PADDLEOCR = 'output_paddleocr'      # PaddleOCR 输出目录
+OUTPUT_DIR = 'output_keras_ocr'            # keras-ocr 输出目录
+OUTPUT_PADDLEOCR = 'output_paddle_ocr'     # PaddleOCR 输出目录
 OUTPUT_COMBINED = 'output_combined'        # 合并结果输出目录
 OUTPUT_MULTIANGLE = 'output_multiangle'    # 多角度检测输出目录
 

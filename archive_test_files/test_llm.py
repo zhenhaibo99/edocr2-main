@@ -3,7 +3,7 @@ import cv2, os
 
 language = 'eng'
 folder_path = 'tests/test_samples/'
-output = 'llm_result.txt'
+output_keras_ocr = 'llm_result.txt'
 imgs = []
 llm_dim_gpt, llm_dim_qwen = None, None
 qwen, edocr_gpt, raw_gpt = False, True, False
@@ -44,7 +44,7 @@ for i in range(len(imgs)):
         device = "cuda:1"
         model, processor = tools.llm_tools.load_VL(model_name = "Qwen/Qwen2-VL-7B-Instruct")
         llm_dim_qwen = tools.llm_tools.llm_dim((model, processor), process_img, device, scale = 0.33)
-        with open(output, 'a') as file:
+        with open(output_keras_ocr, 'a') as file:
             file.write(f'{filename} Qwen dimensions:\n')
             file.write("  ".join(str(item) for item in llm_dim_qwen))
             file.write('\n')
@@ -52,7 +52,7 @@ for i in range(len(imgs)):
     # GPT4 #################################
     if edocr_gpt:
         llm_dim_gpt = tools.llm_tools.gpt4_dim(process_img)
-        with open(output, 'a') as file:
+        with open(output_keras_ocr, 'a') as file:
             file.write(f'{filename} GPT dimensions:\n')
             file.write("; ".join(str(item) for item in llm_dim_gpt))
             file.write('\n')
@@ -67,7 +67,7 @@ if raw_gpt:
             filename = os.path.splitext(os.path.basename(file))[0]
             llm_dim_gpt = tools.llm_tools.gpt4_dim(img)
             
-            with open(output, 'a') as file:
+            with open(output_keras_ocr, 'a') as file:
                 file.write(f'{filename} Raw GPT dimensions:\n')
                 file.write("; ".join(str(item) for item in llm_dim_gpt))
                 file.write('\n')

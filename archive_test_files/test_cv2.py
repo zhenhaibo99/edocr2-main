@@ -8,7 +8,7 @@ try:
     print("Has imread:", hasattr(cv2, 'imread'))
     
     if hasattr(cv2, 'imread'):
-        img = cv2.imread('output/input_mask.png')
+        img = cv2.imread('output_keras_ocr/input_mask.png')
         print("Image loaded:", img.shape if img is not None else "Failed")
     else:
         print("cv2.imread not available")

@@ -31,18 +31,18 @@ def clear_cache():
     - 统计并显示删除的目录数量
     
     输出目录列表：
-    - output: keras-ocr 的识别结果
+    - output_keras_ocr: keras-ocr 的识别结果
     - output_combined: 合并后的综合识别结果
     - output_multiangle: 多角度文本检测结果
-    - output_paddleocr: PaddleOCR 的识别结果
+    - output_paddle_ocr: PaddleOCR 的识别结果
     - output_rotated_ocr: 旋转文本识别结果
     """
     # 定义所有需要清理的输出目录
     output_dirs = [
-        'output',              # keras-ocr 输出目录
+        'output_keras_ocr',              # keras-ocr 输出目录
         'output_combined',     # 合并结果目录
         'output_multiangle',   # 多角度检测目录
-        'output_paddleocr',    # PaddleOCR 输出目录
+        'output_paddle_ocr',    # PaddleOCR 输出目录
         'output_rotated_ocr'   # 旋转文本识别目录
     ]
     

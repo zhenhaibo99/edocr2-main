@@ -356,8 +356,8 @@ def recognize_rotated_text(input_file=None,
     if input_file.lower().endswith('.pdf'):
         if not HAS_PDF2IMAGE:
             # pdf2image未安装，尝试使用已转换的PNG
-            if os.path.exists('output/input_mask.png'):
-                input_file = 'output/input_mask.png'
+            if os.path.exists('output_keras_ocr/input_mask.png'):
+                input_file = 'output_keras_ocr/input_mask.png'
                 print("[警告] pdf2image未安装，使用已转换的PNG")
             else:
                 print("[错误] 需要 pdf2image 模块")
@@ -371,7 +371,7 @@ def recognize_rotated_text(input_file=None,
     
     # 处理图像文件或PDF转换失败的情况
     if not input_file.endswith('.pdf') or not HAS_PDF2IMAGE:
-        img = cv2.imread(input_file if not input_file.endswith('.pdf') else 'output/input_mask.png')
+        img = cv2.imread(input_file if not input_file.endswith('.pdf') else 'output_keras_ocr/input_mask.png')
     
     print(f"[OK] 图像尺寸: {img.shape[1]}x{img.shape[0]}")
     

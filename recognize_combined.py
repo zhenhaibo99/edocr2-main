@@ -141,9 +141,9 @@ def run_keras_ocr(input_file):
     
     输出文件
     --------
-    output/dimension_results.csv  - 尺寸标注结果
-    output/table_results.csv      - 表格文本结果
-    output/symbol_results.csv     - GD&T符号结果（如果存在）
+    output_keras_ocr/dimension_results.csv  - 尺寸标注结果
+    output_keras_ocr/table_results.csv      - 表格文本结果
+    output_keras_ocr/symbol_results.csv     - GD&T符号结果（如果存在）
     
     返回
     ----
@@ -157,9 +157,9 @@ def run_keras_ocr(input_file):
     print("- 识别表格文本")
     
     # 检查是否已有输出文件（缓存机制）
-    if os.path.exists('output/table_results.csv'):
+    if os.path.exists('output_keras_ocr/table_results.csv'):
         print("\n[提示] 发现已有keras-ocr结果文件，跳过重新识别")
-        print("  如需重新识别，请删除output目录")
+        print("  如需重新识别，请删除output_keras_ocr目录")
         return
     
     # 调用recognize_input.py脚本
@@ -209,9 +209,9 @@ def run_paddleocr(input_file):
     
     输出文件
     --------
-    output_paddleocr/paddleocr_result.csv  - 识别结果（包含文本、坐标、置信度、角度）
-    output_paddleocr/paddleocr_result.png  - 可视化标注图像
-    output_paddleocr/input_image.png       - 输入图像副本
+    output_paddle_ocr/paddleocr_result.csv  - 识别结果（包含文本、坐标、置信度、角度）
+    output_paddle_ocr/paddleocr_result.png  - 可视化标注图像
+    output_paddle_ocr/input_image.png       - 输入图像副本
     
     返回
     ----
@@ -225,7 +225,7 @@ def run_paddleocr(input_file):
     print("- 广泛字符集支持")
     
     # 检查是否已有输出文件（缓存机制）
-    if os.path.exists('output_paddleocr/paddleocr_result.csv'):
+    if os.path.exists('output_paddle_ocr/paddleocr_result.csv'):
         print("\n[提示] 发现已有PaddleOCR结果文件，跳过重新识别")
         print("  如需重新识别，请删除output_paddleocr目录")
         return
@@ -296,9 +296,9 @@ def load_keras_results():
     
     # 定义要加载的CSV文件
     files = {
-        'dimension': 'output/dimension_results.csv',  # 尺寸标注
-        'table': 'output/table_results.csv',          # 表格文本
-        'symbol': 'output/symbol_results.csv'         # GD&T符号
+        'dimension': 'output_keras_ocr/dimension_results.csv',  # 尺寸标注
+        'table': 'output_keras_ocr/table_results.csv',          # 表格文本
+        'symbol': 'output_keras_ocr/symbol_results.csv'         # GD&T符号
     }
     
     # 遍历每个CSV文件
@@ -373,7 +373,7 @@ def load_paddleocr_results():
     ['text', 'x', 'y', 'confidence', 'source', 'angle']
     >>> print(df[df['angle'].abs() > 10])  # 查找倾斜文本
     """
-    filepath = 'output_paddleocr/paddleocr_result.csv'
+    filepath = 'output_paddle_ocr/paddleocr_result.csv'
     
     # 检查文件是否存在
     if not os.path.exists(filepath):

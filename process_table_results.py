@@ -167,7 +167,7 @@ def process_table_csv(input_file, output_file):
         print(f"   {cat}: {count}")
 
 if __name__ == '__main__':
-    input_file = 'output/table_results.csv'
-    output_file = 'output/table_results_processed.csv'
+    input_file = 'output_keras_ocr/table_results.csv'
+    output_file = 'output_keras_ocr/table_results_processed.csv'
     
     process_table_csv(input_file, output_file)

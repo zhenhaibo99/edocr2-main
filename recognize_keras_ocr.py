@@ -25,11 +25,11 @@ Keras-OCR 工程图纸识别脚本
     在 config.py 中设置 INPUT_PDF 变量
 
 输出文件:
-    output/input_mask.png          - 可视化标注图像
-    output/table_results.csv       - 表格识别结果
-    output/gdt_results.csv         - GD&T符号结果
-    output/dimension_results.csv   - 尺寸标注结果
-    output/other_info.csv          - 其他文本信息
+    output_keras_ocr/input_mask.png          - 可视化标注图像
+    output_keras_ocr/table_results.csv       - 表格识别结果
+    output_keras_ocr/gdt_results.csv         - GD&T符号结果
+    output_keras_ocr/dimension_results.csv   - 尺寸标注结果
+    output_keras_ocr/other_info.csv          - 其他文本信息
 
 依赖项:
     - OpenCV: 图像处理

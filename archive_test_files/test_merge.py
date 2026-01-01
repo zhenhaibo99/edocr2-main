@@ -7,7 +7,7 @@ def is_chinese(text):
     return any('\u4e00' <= c <= '\u9fff' for c in str(text))
 
 # 加载PaddleOCR结果
-paddle_path = 'output_paddleocr/paddleocr_result.csv'
+paddle_path = 'output_paddle_ocr/paddleocr_result.csv'
 if os.path.exists(paddle_path):
     paddle_df = pd.read_csv(paddle_path, encoding='utf-8-sig')
     print(f"PaddleOCR结果: {len(paddle_df)}条")
