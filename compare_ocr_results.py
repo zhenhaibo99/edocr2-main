@@ -262,8 +262,8 @@ def main():
     if results['keras-ocr'].empty and results['PaddleOCR'].empty:
         print("错误: 未找到任何识别结果")
         print("\n请先运行:")
-        print("  1. python recognize_input.py  (生成keras-ocr结果)")
-        print("  2. python recognize_paddleocr.py  (生成PaddleOCR结果)")
+        print("  1. python recognize_keras_ocr.py  (生成keras-ocr结果)")
+        print("  2. python recognize_paddle_ocr.py  (生成PaddleOCR结果)")
         return
     
     # 执行对比分析

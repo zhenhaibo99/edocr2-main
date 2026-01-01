@@ -122,7 +122,7 @@ def run_keras_ocr(input_file):
     
     功能说明
     --------
-    通过subprocess调用recognize_input.py脚本，执行keras-ocr识别。
+    通过subprocess调用recognize_keras_ocr.py脚本，执行keras-ocr识别。
     keras-ocr专门用于识别工程图纸中的：
       - 尺寸标注（如：7±0.1、R5、Φ10等）
       - GD&T几何公差符号（如：⌀、⏤、○等）
@@ -169,7 +169,7 @@ def run_keras_ocr(input_file):
     # 使用subprocess.run运行子进程
     # sys.executable确保使用当前Python解释器（虚拟环境）
     result = subprocess.run(
-        [sys.executable, 'recognize_input.py'],  # 命令：python recognize_input.py
+        [sys.executable, 'recognize_keras_ocr.py'],  # 命令：python recognize_keras_ocr.py
         cwd=os.getcwd(),                         # 工作目录：当前目录
         capture_output=True,                     # 捕获标准输出和错误
         text=True,                               # 输出为文本格式
@@ -190,7 +190,7 @@ def run_paddleocr(input_file):
     
     功能说明
     --------
-    通过subprocess调用recognize_paddleocr.py脚本，执行PaddleOCR识别。
+    通过subprocess调用recognize_paddle_ocr.py脚本，执行PaddleOCR识别。
     PaddleOCR是百度开源的OCR引擎，擅长识别：
       - 中英文混合文本（如：材料：、名称：、电机压块等）
       - 倾斜和旋转文本（支持角度检测）
@@ -235,7 +235,7 @@ def run_paddleocr(input_file):
     import sys
     
     result = subprocess.run(
-        [sys.executable, 'recognize_paddleocr.py'],
+        [sys.executable, 'recognize_paddle_ocr.py'],
         cwd=os.getcwd(),
         capture_output=True,
         text=True,

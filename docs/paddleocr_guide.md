@@ -55,7 +55,7 @@ python -c "from paddleocr import PaddleOCR; print('安装成功！')"
 edocr_env\Scripts\activate
 
 # 运行识别
-python recognize_paddleocr.py
+python recognize_paddle_ocr.py
 ```
 
 **输出文件**：
@@ -69,10 +69,10 @@ python recognize_paddleocr.py
 
 ```bash
 # 1. 运行 keras-ocr
-python recognize_input.py
+python recognize_keras_ocr.py
 
 # 2. 运行 PaddleOCR
-python recognize_paddleocr.py
+python recognize_paddle_ocr.py
 
 # 3. 对比分析
 python compare_ocr_results.py
@@ -228,7 +228,7 @@ ocr = PaddleOCR(
 1. **运行 PaddleOCR**：
    ```bash
    install_paddleocr.bat
-   python recognize_paddleocr.py
+   python recognize_paddle_ocr.py
    ```
 
 2. **查看可视化结果**：
@@ -246,7 +246,7 @@ ocr = PaddleOCR(
 
 ## 相关文件
 
-- `recognize_paddleocr.py` - PaddleOCR 识别主脚本
+- `recognize_paddle_ocr.py` - PaddleOCR 识别主脚本
 - `install_paddleocr.bat` - 安装脚本
 - `compare_ocr_results.py` - 对比分析脚本
 - `output_paddleocr/` - PaddleOCR 输出目录

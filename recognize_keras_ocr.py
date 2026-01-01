@@ -8,7 +8,7 @@ Keras-OCR 工程图纸识别脚本
 技术特点:
 - 使用定制的 keras-ocr 模型，专门针对工程图纸优化
 - 支持 38-39 个字符集(数字、字母、工程符号)
-- 不支持中文识别(如需中文请使用 recognize_paddleocr.py)
+- 不支持中文识别(如需中文请使用 recognize_paddle_ocr.py)
 - 不支持倾斜文本识别(如需倾斜文本请使用 recognize_combined.py)
 
 识别流程:
@@ -19,7 +19,7 @@ Keras-OCR 工程图纸识别脚本
 5. 保存结果为CSV和可视化图像
 
 使用方法:
-    python recognize_input.py
+    python recognize_keras_ocr.py
 
 输入配置:
     在 config.py 中设置 INPUT_PDF 变量

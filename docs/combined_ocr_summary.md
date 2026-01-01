@@ -112,10 +112,10 @@ python recognize_combined.py
 
 ```bash
 # 1. 运行 keras-ocr
-python recognize_input.py
+python recognize_keras_ocr.py
 
 # 2. 运行 PaddleOCR
-python recognize_paddleocr.py
+python recognize_paddle_ocr.py
 
 # 3. 对比分析
 python compare_ocr_results.py
@@ -188,7 +188,7 @@ confidence_threshold = 0.05  # 置信度相差>5%时选择更高的
 - 检测阈值
 - 识别阈值
 
-**PaddleOCR**: 在 `recognize_paddleocr.py` 中配置
+**PaddleOCR**: 在 `recognize_paddle_ocr.py` 中配置
 ```python
 ocr = PaddleOCR(
     use_angle_cls=True,      # 角度分类

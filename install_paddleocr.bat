@@ -24,5 +24,5 @@ echo ============================================
 echo 安装完成！
 echo ============================================
 echo.
-echo 现在可以运行: python recognize_paddleocr.py
+echo 现在可以运行: python recognize_paddle_ocr.py
 pause

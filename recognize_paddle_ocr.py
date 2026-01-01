@@ -27,7 +27,7 @@ PaddleOCR 工程图纸识别脚本
 6. 保存结果为CSV和可视化图像
 
 使用方法:
-    python recognize_paddleocr.py
+    python recognize_paddle_ocr.py
 
 输入配置:
     在 config.py 中设置 INPUT_PDF 变量
