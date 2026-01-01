@@ -294,8 +294,9 @@ class Pipeline:
                     '''cv2.imshow('matches', mask_img)
                     cv2.waitKey(0)
                     cv2.destroyAllWindows() '''
-        for o in old_dim:
-            dimensions.remove(o)
+        # 从dimensions中移除old_dim中的元素
+        # 使用列表推导式避免数组比较的歧义问题
+        dimensions = [d for d in dimensions if not any(d[0] == o[0] and np.array_equal(d[1], o[1]) for o in old_dim)]
         
         boxes = group_polygons_by_proximity(boxes, eps = self.cluster_t)
         new_group = [box for box in boxes]

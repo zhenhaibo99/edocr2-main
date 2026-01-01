@@ -1,0 +1,3 @@
+﻿text,x,y,confidence,source,angle,note
+32,1208,408,0.878,[OK] PaddleOCR (独有),26.6,倾斜文本 (26.6°)
+C5,2517,1434,0.903,[OK] PaddleOCR (独有),-20.6,倾斜文本 (-20.6°)
