@@ -1,7 +1,0 @@
-﻿角度,X坐标,Y坐标,宽度,高度,识别文本,调试图像
-45,732,1228,92,31,//,output_rotated_ocr\region_45deg_11.png
-45,460,1311,45,9,x,output_rotated_ocr\region_45deg_16.png
-45,668,1102,26,8,.,output_rotated_ocr\region_45deg_17.png
-45,419,1313,60,9,.,output_rotated_ocr\region_45deg_18.png
-45,394,1313,44,16,",",output_rotated_ocr\region_45deg_19.png
-45,127,734,44,9,⌀,output_rotated_ocr\region_45deg_27.png
