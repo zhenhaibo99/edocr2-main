@@ -6,6 +6,8 @@
 """
 import os
 os.environ['FLAGS_use_mkldnn'] = '0'
+# 解决protobuf版本冲突: TensorFlow 2.20需要>=5.28, PaddlePaddle需要<=3.20.2
+os.environ['PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION'] = 'python'
 
 import pandas as pd
 import numpy as np

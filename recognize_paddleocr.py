@@ -5,6 +5,8 @@
 import os
 # 禁用 OneDnn 优化以避免错误
 os.environ['FLAGS_use_mkldnn'] = '0'
+# 解决protobuf版本冲突: TensorFlow 2.20需要>=5.28, PaddlePaddle需要<=3.20.2
+os.environ['PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION'] = 'python'
 
 import cv2
 import numpy as np
