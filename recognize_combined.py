@@ -25,6 +25,12 @@ def run_keras_ocr(input_file):
     print("- 识别 GD&T 符号")
     print("- 识别表格文本")
     
+    # 检查是否已有输出文件
+    if os.path.exists('output/table_results.csv'):
+        print("\n[提示] 发现已有keras-ocr结果文件，跳过重新识别")
+        print("  如需重新识别，请删除output目录")
+        return
+    
     import subprocess
     import sys
     result = subprocess.run(
@@ -50,6 +56,12 @@ def run_paddleocr(input_file):
     print("- 识别中英文混合文本")
     print("- 识别倾斜/旋转文本")
     print("- 广泛字符集支持")
+    
+    # 检查是否已有输出文件
+    if os.path.exists('output_paddleocr/paddleocr_result.csv'):
+        print("\n[提示] 发现已有PaddleOCR结果文件，跳过重新识别")
+        print("  如需重新识别，请删除output_paddleocr目录")
+        return
     
     import subprocess
     import sys

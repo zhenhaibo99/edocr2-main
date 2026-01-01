@@ -8,6 +8,10 @@ Detailed installation steps can be found [here](https://github.com/javvi51/edocr
 
 ## How to Use
 
+# 运行指令
+## .\edocr_env\Scripts\Activate.ps1
+## python .\recognize_combined.py
+
 For quick testing, run the `test_drawing.py` file after downloading the recognizer models from [Releases](https://github.com/javvi51/edocr2/releases).
 
 Other files are provided for additional functionality:
